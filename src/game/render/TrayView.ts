@@ -11,8 +11,11 @@ export interface TrayRect {
   axis: 'x' | 'y';
 }
 
+/** Space across the tray around each slot. */
 const PADDING = 10;
-const GAP = 8;
+/** Space before the first and after the last slot. */
+const END_PADDING = 4;
+const GAP = 4;
 /** Piece cell size relative to the slot; the rest is room for tabs. */
 const PIECE_IN_SLOT = 0.58;
 /** Momentum decay time constant (ms). */
@@ -20,8 +23,10 @@ const FLING_TAU = 420;
 /** Easing time constant (ms) of the animated scroll started by the arrow buttons. */
 const STEP_TAU = 90;
 /** Length (along the axis) of the arrow-button zone at each end; only shown when it overflows. */
-const BUTTON = 44;
-const BUTTON_RADIUS = 17;
+const BUTTON = 48;
+/** The arrow buttons fill their zone across the whole tray, minus this inset all round. */
+const BUTTON_INSET = 6;
+const BUTTON_RADIUS = 8;
 /** Length of the fade over pieces that continue past the visible part, in strips. */
 const FADE = 36;
 const FADE_STEPS = 12;
@@ -89,7 +94,7 @@ export class TrayView {
 
   private get contentLength(): number {
     const n = this.items.length;
-    return 2 * PADDING + n * this.slot + Math.max(0, n - 1) * GAP;
+    return 2 * END_PADDING + n * this.slot + Math.max(0, n - 1) * GAP;
   }
 
   /** True when the pieces do not all fit; then the arrow buttons take up both ends. */
@@ -148,7 +153,7 @@ export class TrayView {
 
   /** Position along the scroll axis, relative to the start of the first slot. */
   private along(sx: number, sy: number): number {
-    return this.local(sx, sy) - this.offset + this.scroll - PADDING;
+    return this.local(sx, sy) - this.offset + this.scroll - END_PADDING;
   }
 
   pieceAt(sx: number, sy: number): number | null {
@@ -269,7 +274,7 @@ export class TrayView {
     const end = start + this.viewLength;
     this.items.forEach((id, i) => {
       const view = this.views[id];
-      const along = start + PADDING + i * (slot + GAP) + slot / 2 - this.scroll;
+      const along = start + END_PADDING + i * (slot + GAP) + slot / 2 - this.scroll;
       const visible = along > start - slot && along < end + slot;
       view.visible = visible;
       if (!visible) return;
@@ -346,11 +351,12 @@ export class TrayView {
           horizontal
             ? [r.x + ca + along, r.y + cc + across]
             : [r.x + cc + across, r.y + ca + along];
-        g.circle(...point(0, 0), BUTTON_RADIUS).fill({
+        const i = BUTTON_INSET;
+        box(zone + i, BUTTON - 2 * i, i, thickness - 2 * i, BUTTON_RADIUS).fill({
           color: 0xffffff,
           alpha: enabled ? 0.16 : 0.05,
         });
-        const s = 5.5;
+        const s = 7;
         g.moveTo(...point(-direction * s * 0.55, -s))
           .lineTo(...point(direction * s * 0.55, 0))
           .lineTo(...point(-direction * s * 0.55, s))

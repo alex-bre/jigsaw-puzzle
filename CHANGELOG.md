@@ -4,6 +4,23 @@ Written by `npm run release` from the conventional-commit subjects since the
 previous `v*` tag. Only `feat:`, `fix:`, `perf:`, `revert:`, `refactor:` and
 `docs:` reach this file. `chore:`, `ci:` and `test:` are deliberately left out.
 
+
+## [0.1.2](https://github.com/alex-bre/jigsaw-puzzle/compare/v0.1.1...v0.1.2) (2026-11-28)
+
+
+### Features
+
+* one bar above the board in portrait, icon-only buttons on phones ([1bf7d33](https://github.com/alex-bre/jigsaw-puzzle/commit/1bf7d3332bea3cbbf10b3b6701d15faccbbd08a3))
+* full-width square arrow buttons and tighter spacing in the tray ([278713b](https://github.com/alex-bre/jigsaw-puzzle/commit/278713bf87b15e33398fb18a82753d40790a0176))
+* colour themes instead of board backgrounds ([a5815c2](https://github.com/alex-bre/jigsaw-puzzle/commit/a5815c26325b2d6d3f409e4b6498045f2dc34a1a))
+* drag pieces straight into the tray, let loose pieces overhang the edges ([503700c](https://github.com/alex-bre/jigsaw-puzzle/commit/503700ce6ca05aa15161943d30db3a9c4ff5a839))
+* fixed board view that fills the screen, optional zoom setting ([26d84ec](https://github.com/alex-bre/jigsaw-puzzle/commit/26d84ec9ae1c96962cf5ea972febf5879021097b))
+
+
+### Bug Fixes
+
+* break long picture titles at syllables, not mid-word ([01f4d27](https://github.com/alex-bre/jigsaw-puzzle/commit/01f4d27cdf48098117a5d3cf4010fb9fcf494eb5))
+
 ## 0.1.1 (2026-11-18)
 
 

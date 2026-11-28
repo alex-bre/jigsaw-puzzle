@@ -52,6 +52,10 @@ interface Drag {
   /** Finger position relative to the first piece of the group (world units). */
   grabX: number;
   grabY: number;
+  /** A single loose piece: it may be dragged over the tray and dropped back into it. */
+  returnable: boolean;
+  /** True while the finger is over the tray and a drop would put the piece back in. */
+  overTray: boolean;
 }
 
 /** Glues the pure game core to the Pixi rendering and the input handling. */
@@ -66,6 +70,8 @@ export class GameController {
   private tray: TrayView | null = null;
   private trayRect: TrayRect = { x: 0, y: 0, width: 1, height: 1, axis: 'x' };
   private playArea: Rect = { x: 0, y: 0, width: 1, height: 1 };
+  /** The play area plus the space over the tray, for a piece that can go back into the tray. */
+  private trayDragArea: Rect = { x: 0, y: 0, width: 1, height: 1 };
   private drag: Drag | null = null;
   private options: HelperOptions = { ghost: false, edgesOnly: false };
   private rafPending = false;
@@ -191,6 +197,8 @@ export class GameController {
     this.worldRoot.addChild(this.view.world);
     this.tray = new TrayView(this.view.views, state.pieceWidth, state.pieceHeight);
     this.app.stage.addChild(this.tray.container);
+    // Dragged pieces are drawn above the tray, so they can be dragged right into it.
+    this.app.stage.addChild(this.view.dragLayer);
     this.applyLayout();
     this.refreshTray();
     this.resumedAt = isComplete(state) ? null : performance.now();
@@ -283,6 +291,7 @@ export class GameController {
     // Destroy the view first: it owns all piece views, including those parented to the tray.
     if (this.view) {
       this.worldRoot.removeChild(this.view.world);
+      this.app.stage.removeChild(this.view.dragLayer);
       this.view.destroy();
     }
     if (this.tray) {
@@ -333,7 +342,25 @@ export class GameController {
     // Zoom in at most until one piece fills ~45% of the shorter side of the board area.
     const pieceSize = Math.min(state.pieceWidth, state.pieceHeight);
     this.camera.setMaxScale((Math.min(viewW, viewH) * 0.45) / pieceSize);
-    this.playArea = this.camera.playArea();
+    // Loose pieces may stick out past the screen edges (not under the tray) by up to half a
+    // piece, so they can always be grabbed again. The extra tab allowance matches groupBounds.
+    const a = this.camera.playArea();
+    const tab = Math.min(state.pieceWidth, state.pieceHeight) * 0.3;
+    const ox = state.pieceWidth / 2 + tab;
+    const oy = state.pieceHeight / 2 + tab;
+    const trayBelow = this.trayRect.axis === 'x';
+    this.playArea = {
+      x: a.x - ox,
+      y: a.y - oy,
+      width: a.width + (trayBelow ? 2 * ox : ox),
+      height: a.height + (trayBelow ? oy : 2 * oy),
+    };
+    const over = (trayBelow ? this.trayRect.height : this.trayRect.width) / this.camera.baseZoom;
+    this.trayDragArea = {
+      ...this.playArea,
+      width: this.playArea.width + (trayBelow ? 0 : over),
+      height: this.playArea.height + (trayBelow ? over : 0),
+    };
     for (const groupId of state.groups.keys()) {
       if (this.drag?.groupId === groupId) continue;
       if (this.keepInPlayArea(groupId)) this.view?.syncPieces([...state.groups.get(groupId)!]);
@@ -359,9 +386,13 @@ export class GameController {
   }
 
   /** Moves a loose group by (dx, dy), but never (partly) out of the play area. True if moved. */
-  private moveWithinPlayArea(groupId: number, dx: number, dy: number): boolean {
+  private moveWithinPlayArea(
+    groupId: number,
+    dx: number,
+    dy: number,
+    a: Rect = this.playArea,
+  ): boolean {
     const b = this.groupBounds(groupId);
-    const a = this.playArea;
     const fit = (d: number, lo: number, size: number, aLo: number, aSize: number) =>
       size >= aSize
         ? aLo + (aSize - size) / 2 - lo
@@ -407,7 +438,15 @@ export class GameController {
     const groupId = state.pieces[pieceId].group;
     const ids = [...state.groups.get(groupId)!];
     const anchor = state.pieces[ids[0]];
-    this.drag = { groupId, ids, grabX: wx - anchor.x, grabY: wy - anchor.y };
+    const returnable = ids.length === 1 && canReturnToTray(state, pieceId);
+    this.drag = {
+      groupId,
+      ids,
+      grabX: wx - anchor.x,
+      grabY: wy - anchor.y,
+      returnable,
+      overTray: false,
+    };
     this.view!.liftGroup(ids);
     this.invalidate();
   }
@@ -418,17 +457,24 @@ export class GameController {
     const m = DRAG_EDGE_MARGIN_PX;
     sx = Math.max(m, Math.min(this.host.clientWidth - m, sx));
     sy = Math.max(m, Math.min(this.host.clientHeight - m, sy));
+    const drag = this.drag;
+    // The group stays inside the play area (at most half a piece sticks out of the screen); a
+    // single piece may also move over the tray.
     const w = this.camera.screenToWorld(sx, sy);
-    // The whole group stays inside the play area, which is always fully visible.
-    const anchor = this.state.pieces[this.drag.ids[0]];
+    const anchor = this.state.pieces[drag.ids[0]];
     this.moveWithinPlayArea(
-      this.drag.groupId,
-      w.x - this.drag.grabX - anchor.x,
-      w.y - this.drag.grabY - anchor.y,
+      drag.groupId,
+      w.x - drag.grabX - anchor.x,
+      w.y - drag.grabY - anchor.y,
+      drag.returnable ? this.trayDragArea : this.playArea,
     );
-    this.view.syncPieces(this.drag.ids);
-    const returnable = this.drag.ids.length === 1 && canReturnToTray(this.state, this.drag.ids[0]);
-    this.tray?.setHighlight(returnable && (this.tray?.contains(sx, sy) ?? false));
+    this.view.syncPieces(drag.ids);
+    const overTray = drag.returnable && (this.tray?.contains(sx, sy) ?? false);
+    if (overTray !== drag.overTray) {
+      drag.overTray = overTray;
+      this.tray?.setHighlight(overTray);
+      this.view.setFaded(drag.ids[0], overTray);
+    }
     this.invalidate();
   }
 
@@ -439,25 +485,27 @@ export class GameController {
     this.drag = null;
     this.tray.setHighlight(false);
 
-    if (this.tray.contains(sx, sy)) {
+    if (drag.overTray) {
       const id = drag.ids[0];
-      if (drag.ids.length === 1 && canReturnToTray(state, id)) {
-        returnToTray(state, id, this.tray.insertBeforeAt(sx, sy));
-        this.view.prepareForTray(id);
-        this.refreshTray();
-        this.invalidate();
-        this.events.onStateChange();
-        return;
-      }
+      returnToTray(state, id, this.tray.insertBeforeAt(sx, sy));
+      this.view.prepareForTray(id);
+      this.refreshTray();
+      this.invalidate();
+      this.events.onStateChange();
+      return;
     }
 
+    // Dropped next to the tray but hanging over it: slide it back onto the board.
+    const anchor = state.pieces[drag.ids[0]];
+    const [ax, ay] = [anchor.x, anchor.y];
+    this.moveWithinPlayArea(drag.groupId, 0, 0);
     const pieceSize = Math.min(state.pieceWidth, state.pieceHeight);
     const tolerance = Math.max(pieceSize * SNAP_TOLERANCE, SNAP_MIN_SCREEN_PX / this.camera.scale);
     const result = dropGroup(state, drag.groupId, tolerance);
     const allIds = state.groups.get(result.groupId)!;
     const now = performance.now();
     this.view.dropGroup(allIds, result.locked);
-    this.view.animateSnap(drag.ids, result.dx, result.dy, now);
+    this.view.animateSnap(drag.ids, anchor.x - ax, anchor.y - ay, now);
     this.view.syncPieces(allIds);
 
     if (result.snapped) {
@@ -511,6 +559,8 @@ export class GameController {
   private frame = (now: number): void => {
     this.rafPending = false;
     const viewAnimating = this.view?.update(now) ?? false;
+    this.view?.dragLayer.position.copyFrom(this.worldRoot.position);
+    this.view?.dragLayer.scale.copyFrom(this.worldRoot.scale);
     const trayAnimating = this.tray?.update(now) ?? false;
     Ticker.system.update(now);
     this.app.render();

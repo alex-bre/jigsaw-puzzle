@@ -48,6 +48,11 @@ export class Camera {
     this.place(this.scale, this.x, this.y);
   }
 
+  /** Zoom of the base (unzoomed) view, in screen px per world unit. */
+  get baseZoom(): number {
+    return this.baseScale;
+  }
+
   get zoomable(): boolean {
     return this.zoomEnabled;
   }

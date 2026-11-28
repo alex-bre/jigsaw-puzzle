@@ -6,6 +6,8 @@ import type { PieceGraphics } from './PieceFactory';
 const SHADOW_REST = { offset: 0.025, alpha: 0.4 };
 const SHADOW_LIFTED = { offset: 0.07, alpha: 0.32 };
 const GHOST_ALPHA = 0.3;
+/** Opacity of a piece dragged over the tray, about to be dropped back in. */
+const FADED_ALPHA = 0.6;
 const FLASH_MS = 520;
 const FLASH_TINT = 0xfff3b0;
 
@@ -50,6 +52,11 @@ interface Flash {
  */
 export class PuzzleView {
   readonly world = new Container();
+  /**
+   * Holds the pieces being dragged. Added to the stage above the tray by the controller, which
+   * gives it the same transform as the world.
+   */
+  readonly dragLayer = new Container();
   readonly views: PieceView[] = [];
   private readonly boardLayer = new Container();
   private readonly lockedLayer = new Container();
@@ -154,6 +161,7 @@ export class PuzzleView {
   attachLoose(id: number): void {
     const view = this.views[id];
     view.scale.set(1);
+    view.alpha = 1;
     view.visible = true;
     this.looseLayer.addChild(view);
     this.setElevation(view, false);
@@ -164,14 +172,20 @@ export class PuzzleView {
   liftGroup(ids: number[]): void {
     for (const id of ids) {
       const view = this.views[id];
-      this.looseLayer.addChild(view); // re-adding moves it to the top
+      this.dragLayer.addChild(view);
       this.setElevation(view, true);
     }
+  }
+
+  /** Shows a dragged piece faded, e.g. while it is over the tray. */
+  setFaded(id: number, faded: boolean): void {
+    this.views[id].alpha = faded ? FADED_ALPHA : 1;
   }
 
   dropGroup(ids: number[], locked: boolean): void {
     for (const id of ids) {
       const view = this.views[id];
+      view.alpha = 1;
       if (locked) {
         this.lockView(view);
       } else {
@@ -186,6 +200,7 @@ export class PuzzleView {
   prepareForTray(id: number): void {
     const view = this.views[id];
     view.animX = view.animY = 0;
+    view.alpha = 1;
     this.setElevation(view, false);
   }
 
@@ -280,6 +295,7 @@ export class PuzzleView {
     for (const view of this.views) if (!view.destroyed) view.destroy({ children: true });
     if (this.ghost) this.ghost.texture.destroy(true);
     this.world.destroy({ children: true });
+    this.dragLayer.destroy();
     this.gfx.destroy();
   }
 }

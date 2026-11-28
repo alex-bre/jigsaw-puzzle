@@ -1,6 +1,6 @@
 import { catalog, thumbUrl } from '../../content/catalog';
 import { currentLanguage, t, type MessageKey } from '../../i18n';
-import { BACKGROUNDS, type Background, type LanguageSetting } from '../../settings';
+import { THEMES, type LanguageSetting, type ThemeName } from '../../settings';
 import { h } from '../dom';
 import { button, choiceGroup } from '../kit';
 import { reflow } from '../reflow';
@@ -15,10 +15,10 @@ export function settingsScreen(ctx: ScreenContext): HTMLElement {
     { value: true, label: t('on') },
     { value: false, label: t('off') },
   ];
-  const bgLabels: Record<Background, MessageKey> = {
-    felt: 'bgFelt',
-    wood: 'bgWood',
-    night: 'bgNight',
+  const themeLabels: Record<ThemeName, MessageKey> = {
+    felt: 'themeFelt',
+    wood: 'themeWood',
+    night: 'themeNight',
   };
   return screen(
     screenHeader(ctx, t('settings')),
@@ -51,15 +51,16 @@ export function settingsScreen(ctx: ScreenContext): HTMLElement {
       selected: s.zoom,
       onSelect: (zoom) => ctx.updateSettings({ zoom }),
     }),
-    choiceGroup<Background>({
-      label: t('background'),
-      options: (Object.keys(BACKGROUNDS) as Background[]).map((b) => ({
-        value: b,
-        label: t(bgLabels[b]),
-        swatch: BACKGROUNDS[b],
+    choiceGroup<ThemeName>({
+      label: t('theme'),
+      options: (Object.keys(THEMES) as ThemeName[]).map((name) => ({
+        value: name,
+        label: t(themeLabels[name]),
+        // Board colour and button colour, half and half.
+        swatch: `linear-gradient(135deg, ${THEMES[name].board} 50%, ${THEMES[name].ui.primary} 50%)`,
       })),
-      selected: s.background,
-      onSelect: (background) => ctx.updateSettings({ background }),
+      selected: s.theme,
+      onSelect: (theme) => ctx.updateSettings({ theme }),
     }),
     h(
       'div',

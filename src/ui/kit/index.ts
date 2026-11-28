@@ -83,7 +83,7 @@ export function toolButton(o: ToolOptions): HTMLButtonElement {
 export interface Choice<T> {
   value: T;
   label: string;
-  /** Colour sample shown before the label. */
+  /** Colour sample shown before the label (any CSS background, e.g. a gradient). */
   swatch?: string;
 }
 

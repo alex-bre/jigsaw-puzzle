@@ -56,14 +56,16 @@ describe('settings', () => {
       DEFAULT_SETTINGS,
     );
     expect(
-      sanitize({ language: 'de', sound: false, vibration: false, background: 'wood', zoom: true }),
+      sanitize({ language: 'de', sound: false, vibration: false, theme: 'wood', zoom: true }),
     ).toEqual({
       language: 'de',
       sound: false,
       vibration: false,
-      background: 'wood',
+      theme: 'wood',
       zoom: true,
     });
+    // The old "background" setting carries over as the theme.
+    expect(sanitize({ background: 'night' }).theme).toBe('night');
   });
 });
 

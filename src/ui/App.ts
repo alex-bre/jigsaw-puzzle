@@ -6,7 +6,7 @@ import type { SourceImage } from '../game/render/PieceFactory';
 import { currentLanguage, detectLanguage, formatDuration, setLanguage, t } from '../i18n';
 import { SoundEffects } from '../platform/audio';
 import { appReady, exitApp, onBackButton, onPause, vibrate } from '../platform/device';
-import { BACKGROUNDS, type Settings } from '../settings';
+import { THEMES, type Settings } from '../settings';
 import { h, nextFrame } from './dom';
 import { button, fillDialog, toolButton } from './kit';
 import { loadPhoto } from './loadPhoto';
@@ -53,7 +53,7 @@ export class App {
   private saveTimer: number | null = null;
 
   constructor(
-    private readonly root: HTMLElement,
+    root: HTMLElement,
     private readonly repo: Repository,
     private settings: Settings,
   ) {
@@ -561,9 +561,13 @@ export class App {
 
   private applySettings(): void {
     this.sfx.enabled = this.settings.sound;
-    const color = BACKGROUNDS[this.settings.background];
-    this.root.style.setProperty('--felt', color);
-    this.game.setBackground(color);
+    const theme = THEMES[this.settings.theme];
+    // On the document root, so the body and the status bar area follow too.
+    const style = document.documentElement.style;
+    for (const [name, value] of Object.entries(theme.ui)) style.setProperty(`--${name}`, value);
+    style.setProperty('--felt', theme.board);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.board);
+    this.game.setTheme(theme);
     this.game.setZoomEnabled(this.settings.zoom);
   }
 }

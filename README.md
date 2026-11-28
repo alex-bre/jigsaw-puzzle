@@ -104,7 +104,7 @@ The changelog is built from conventional-commit subjects since the previous `v*`
 - `src/ui/` – HTML/CSS user interface: hash router, menu screens (`screens/`), game chrome and dialogs.
 - `src/ui/kit/` – reusable UI kit, independent of the jigsaw game: design tokens, the bundled Atkinson Hyperlegible font and builders for buttons, choice groups, number tiles, toolbar buttons, cards, badges and dialogs. Every tappable thing stands on a solid ledge and sinks into it when pressed. Screens build components with these helpers (`button({ label, icon, tone: 'primary' })`) rather than by hand; `src/styles.css` only holds the app's layout.
 - `src/content/` – picture catalogue (generated `catalog.json` + helpers).
-- `src/settings.ts` – player settings (language, sound, vibration, background).
+- `src/settings.ts` – player settings (language, sound, vibration, colour theme, zoom).
 - `src/data/repository.ts` – everything kept on the device: puzzles in progress, best times, own photos, settings.
 - `src/platform/` – device features: storage (IndexedDB on the web, files on Android), haptics, back button and app lifecycle, photo picker/camera, synthesized sound effects.
 - `android/` – Capacitor Android project; `capacitor.config.ts` – app id, splash screen and system bar settings; `assets/` – app icon and splash sources.

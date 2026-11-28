@@ -12,6 +12,7 @@ import { Input } from './render/Input';
 import { buildPieceGraphics, type SourceImage } from './render/PieceFactory';
 import { PuzzleView } from './render/PuzzleView';
 import { TrayView, type TrayRect } from './render/TrayView';
+import type { Theme } from '../settings';
 
 export interface GameEvents {
   onProgress(placed: number, total: number): void;
@@ -74,6 +75,7 @@ export class GameController {
   private trayDragArea: Rect = { x: 0, y: 0, width: 1, height: 1 };
   private drag: Drag | null = null;
   private options: HelperOptions = { ghost: false, edgesOnly: false };
+  private theme: Theme | null = null;
   private rafPending = false;
   private resumedAt: number | null = null;
   private resizeObserver?: ResizeObserver;
@@ -196,6 +198,7 @@ export class GameController {
     this.view.setGhostVisible(this.options.ghost);
     this.worldRoot.addChild(this.view.world);
     this.tray = new TrayView(this.view.views, state.pieceWidth, state.pieceHeight);
+    if (this.theme) this.tray.setColors(this.theme.tray, this.theme.trayHighlight);
     this.app.stage.addChild(this.tray.container);
     // Dragged pieces are drawn above the tray, so they can be dragged right into it.
     this.app.stage.addChild(this.view.dragLayer);
@@ -225,9 +228,11 @@ export class GameController {
 
   // --- Helpers --------------------------------------------------------------
 
-  /** Board background colour (CSS colour string). */
-  setBackground(color: string): void {
-    this.app.renderer.background.color = color;
+  /** Colours of the board and the tray. */
+  setTheme(theme: Theme): void {
+    this.theme = theme;
+    this.app.renderer.background.color = theme.board;
+    this.tray?.setColors(theme.tray, theme.trayHighlight);
     this.invalidate();
   }
 

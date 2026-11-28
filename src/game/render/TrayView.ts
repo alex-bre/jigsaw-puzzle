@@ -1,4 +1,4 @@
-import { Container, Graphics, Text } from 'pixi.js';
+import { Color, Container, Graphics, Text, type ColorSource } from 'pixi.js';
 import type { PieceView } from './PuzzleView';
 
 /** Screen rectangle of the tray and the direction it scrolls in. */
@@ -50,6 +50,8 @@ export class TrayView {
   private target: number | null = null;
   private lastUpdate = 0;
   private highlighted = false;
+  private color = 0x1f332e;
+  private highlightColor = 0x2e5a4e;
 
   constructor(
     private readonly views: PieceView[],
@@ -185,6 +187,13 @@ export class TrayView {
     this.lastUpdate = now;
   }
 
+  setColors(color: ColorSource, highlight: ColorSource): void {
+    this.color = new Color(color).toNumber();
+    this.highlightColor = new Color(highlight).toNumber();
+    this.drawBackground();
+    this.drawChrome();
+  }
+
   setHighlight(on: boolean): void {
     if (on === this.highlighted) return;
     this.highlighted = on;
@@ -273,7 +282,7 @@ export class TrayView {
   }
 
   private get bgColor(): number {
-    return this.highlighted ? 0x2e5a4e : 0x1f332e;
+    return this.highlighted ? this.highlightColor : this.color;
   }
 
   private drawBackground(): void {

@@ -10,8 +10,8 @@
     {
       "id": "landscapes",
       "title": {
-        "en": "Landscapes",
-        "de": "Landschaften"
+        "en": "Land\u00adscapes",
+        "de": "Land\u00adschaften"
       }
     },
     {
@@ -25,7 +25,7 @@
       "id": "cities",
       "title": {
         "en": "Cities & castles",
-        "de": "Städte & Schlösser"
+        "de": "Städte & Schlös\u00adser"
       }
     },
     {
@@ -56,7 +56,7 @@
       "category": "animals",
       "title": {
         "en": "Butterfly",
-        "de": "Schmetterling"
+        "de": "Schmetter\u00adling"
       },
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Agraulis_vanillae_at_Isla_Margarita.jpg",
       "author": "Wilfredor (Wikimedia Commons)",
@@ -70,7 +70,7 @@
       "category": "animals",
       "title": {
         "en": "Capybara",
-        "de": "Wasserschwein"
+        "de": "Wasser\u00adschwein"
       },
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Hydrochoeris_hydrochaeris_in_Brazil_in_Petr%C3%B3polis,_Rio_de_Janeiro,_Brazil_09.jpg",
       "author": "Wilfredor (Wikimedia Commons)",
@@ -111,7 +111,7 @@
       "id": "kingfisher",
       "category": "animals",
       "title": {
-        "en": "Kingfisher",
+        "en": "King\u00adfisher",
         "de": "Eisvogel"
       },
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Common_kingfisher_in_Japan,_January_2019_-_%E8%B0%B7%E5%B4%8E7303.jpg",
@@ -140,7 +140,7 @@
       "category": "landscapes",
       "title": {
         "en": "Northern lights, Lofoten",
-        "de": "Polarlicht über den Lofoten"
+        "de": "Polar\u00adlicht über den Lofoten"
       },
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Lofoten,_Norway_(Unsplash).jpg",
       "author": "Johannes Groll followhansi (Wikimedia Commons)",
@@ -168,7 +168,7 @@
       "category": "landscapes",
       "title": {
         "en": "Fishing boats on the beach",
-        "de": "Fischerboote am Strand"
+        "de": "Fischer\u00adboote am Strand"
       },
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Fishing_boats,_morning,_Beach,_Rincon_de_la_Victoria,_Andalusia,_Spain.jpg",
       "author": "Jebulon (Wikimedia Commons)",
@@ -210,7 +210,7 @@
       "category": "cities",
       "title": {
         "en": "Chain Bridge, Budapest",
-        "de": "Kettenbrücke, Budapest"
+        "de": "Ketten\u00adbrücke, Budapest"
       },
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg",
       "author": "Wilfredor (Wikimedia Commons)",
@@ -251,8 +251,8 @@
       "id": "neuschwanstein",
       "category": "cities",
       "title": {
-        "en": "Neuschwanstein Castle",
-        "de": "Schloss Neuschwanstein"
+        "en": "Neu\u00adschwan\u00adstein Castle",
+        "de": "Schloss Neu\u00adschwan\u00adstein"
       },
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Neuschwanstein_Castle_2024-02.jpg",
       "author": "Wilfredor (Wikimedia Commons)",
@@ -279,8 +279,8 @@
       "id": "mespelbrunn",
       "category": "cities",
       "title": {
-        "en": "Mespelbrunn Castle",
-        "de": "Wasserschloss Mespelbrunn"
+        "en": "Mespel\u00adbrunn Castle",
+        "de": "Wasser\u00adschloss Mespel\u00adbrunn"
       },
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Wasserschloss_Mespelbrunn,_6.jpg",
       "author": "Rainer Lippert (Wikimedia Commons)",
@@ -294,7 +294,7 @@
       "category": "flowers",
       "title": {
         "en": "Apple blossom",
-        "de": "Apfelblüte"
+        "de": "Apfel\u00adblüte"
       },
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Apple-tree_blossoms_2017_G3.jpg",
       "author": "George Chernilevsky (Wikimedia Commons)",
@@ -322,7 +322,7 @@
       "category": "flowers",
       "title": {
         "en": "Field bindweed",
-        "de": "Ackerwinde"
+        "de": "Acker\u00adwinde"
       },
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Field_Bindweed_in_Brodalen.jpg",
       "author": "W.carter (Wikimedia Commons)",
@@ -350,7 +350,7 @@
       "category": "flowers",
       "title": {
         "en": "Lotus flower",
-        "de": "Lotusblüte"
+        "de": "Lotus\u00adblüte"
       },
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Lotus_flower_(978659).jpg",
       "author": "Hong Zhang (jennyzhh2008) (Wikimedia Commons)",
@@ -364,7 +364,7 @@
       "category": "flowers",
       "title": {
         "en": "Sunflower",
-        "de": "Sonnenblume"
+        "de": "Sonnen\u00adblume"
       },
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Sunflower_head_2015_G1.jpg",
       "author": "George Chernilevsky (Wikimedia Commons)",
@@ -378,7 +378,7 @@
       "category": "art",
       "title": {
         "en": "Van Gogh – Wheat Field with Cypresses",
-        "de": "Van Gogh – Weizenfeld mit Zypressen"
+        "de": "Van Gogh – Weizen\u00adfeld mit Zypressen"
       },
       "sourcePage": "https://www.metmuseum.org/art/collection/search/436535",
       "author": "Vincent van Gogh, 1889 (The Metropolitan Museum of Art)",
@@ -406,7 +406,7 @@
       "category": "art",
       "title": {
         "en": "Van Gogh – Irises",
-        "de": "Van Gogh – Schwertlilien"
+        "de": "Van Gogh – Schwert\u00adlilien"
       },
       "sourcePage": "https://www.metmuseum.org/art/collection/search/436528",
       "author": "Vincent van Gogh, 1890 (The Metropolitan Museum of Art)",
@@ -419,7 +419,7 @@
       "id": "harvesters",
       "category": "art",
       "title": {
-        "en": "Bruegel – The Harvesters",
+        "en": "Bruegel – The Har\u00advesters",
         "de": "Bruegel – Die Kornernte"
       },
       "sourcePage": "https://www.metmuseum.org/art/collection/search/435809",
@@ -448,7 +448,7 @@
       "category": "art",
       "title": {
         "en": "Cézanne – Still Life with Apples",
-        "de": "Cézanne – Stillleben mit Äpfeln"
+        "de": "Cézanne – Still\u00adleben mit Äpfeln"
       },
       "sourcePage": "https://www.metmuseum.org/art/collection/search/435882",
       "author": "Paul Cézanne, ca. 1890 (The Metropolitan Museum of Art)",

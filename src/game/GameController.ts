@@ -43,9 +43,9 @@ const TOUCH_SLOP_PX = 14;
 /** A dragged piece's grab point stays at least this far inside the canvas edges. */
 const DRAG_EDGE_MARGIN_PX = 12;
 /** Free border around the board for loose pieces, relative to the piece size … */
-const BOARD_MARGIN_CELLS = 0.5;
+const BOARD_MARGIN_CELLS = 0.25;
 /** … but at most this fraction of the board's longer side, so the board stays large. */
-const BOARD_MARGIN_MAX = 0.06;
+const BOARD_MARGIN_MAX = 0.025;
 
 interface Drag {
   groupId: number;

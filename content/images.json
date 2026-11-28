@@ -10,8 +10,8 @@
     {
       "id": "landscapes",
       "title": {
-        "en": "Landscapes",
-        "de": "Landschaften"
+        "en": "Land\u00adscapes",
+        "de": "Land\u00adschaften"
       }
     },
     {
@@ -25,7 +25,7 @@
       "id": "cities",
       "title": {
         "en": "Cities & castles",
-        "de": "Städte & Schlösser"
+        "de": "Städte & Schlös\u00adser"
       }
     },
     {
@@ -55,7 +55,7 @@
       "category": "animals",
       "title": {
         "en": "Butterfly",
-        "de": "Schmetterling"
+        "de": "Schmetter\u00adling"
       },
       "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Agraulis_vanillae_at_Isla_Margarita.jpg/1920px-Agraulis_vanillae_at_Isla_Margarita.jpg",
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Agraulis_vanillae_at_Isla_Margarita.jpg",
@@ -68,7 +68,7 @@
       "category": "animals",
       "title": {
         "en": "Capybara",
-        "de": "Wasserschwein"
+        "de": "Wasser\u00adschwein"
       },
       "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Hydrochoeris_hydrochaeris_in_Brazil_in_Petr%C3%B3polis%2C_Rio_de_Janeiro%2C_Brazil_09.jpg/1920px-Hydrochoeris_hydrochaeris_in_Brazil_in_Petr%C3%B3polis%2C_Rio_de_Janeiro%2C_Brazil_09.jpg",
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Hydrochoeris_hydrochaeris_in_Brazil_in_Petr%C3%B3polis,_Rio_de_Janeiro,_Brazil_09.jpg",
@@ -106,7 +106,7 @@
       "id": "kingfisher",
       "category": "animals",
       "title": {
-        "en": "Kingfisher",
+        "en": "King\u00adfisher",
         "de": "Eisvogel"
       },
       "download": "https://upload.wikimedia.org/wikipedia/commons/5/59/Common_kingfisher_in_Japan%2C_January_2019_-_%E8%B0%B7%E5%B4%8E7303.jpg",
@@ -133,7 +133,7 @@
       "category": "landscapes",
       "title": {
         "en": "Northern lights, Lofoten",
-        "de": "Polarlicht über den Lofoten"
+        "de": "Polar\u00adlicht über den Lofoten"
       },
       "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Lofoten%2C_Norway_%28Unsplash%29.jpg/1920px-Lofoten%2C_Norway_%28Unsplash%29.jpg",
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Lofoten,_Norway_(Unsplash).jpg",
@@ -159,7 +159,7 @@
       "category": "landscapes",
       "title": {
         "en": "Fishing boats on the beach",
-        "de": "Fischerboote am Strand"
+        "de": "Fischer\u00adboote am Strand"
       },
       "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Fishing_boats%2C_morning%2C_Beach%2C_Rincon_de_la_Victoria%2C_Andalusia%2C_Spain.jpg/1920px-Fishing_boats%2C_morning%2C_Beach%2C_Rincon_de_la_Victoria%2C_Andalusia%2C_Spain.jpg",
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Fishing_boats,_morning,_Beach,_Rincon_de_la_Victoria,_Andalusia,_Spain.jpg",
@@ -198,7 +198,7 @@
       "category": "cities",
       "title": {
         "en": "Chain Bridge, Budapest",
-        "de": "Kettenbrücke, Budapest"
+        "de": "Ketten\u00adbrücke, Budapest"
       },
       "download": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg",
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg",
@@ -236,8 +236,8 @@
       "id": "neuschwanstein",
       "category": "cities",
       "title": {
-        "en": "Neuschwanstein Castle",
-        "de": "Schloss Neuschwanstein"
+        "en": "Neu\u00adschwan\u00adstein Castle",
+        "de": "Schloss Neu\u00adschwan\u00adstein"
       },
       "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Neuschwanstein_Castle_2024-02.jpg/1920px-Neuschwanstein_Castle_2024-02.jpg",
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Neuschwanstein_Castle_2024-02.jpg",
@@ -262,8 +262,8 @@
       "id": "mespelbrunn",
       "category": "cities",
       "title": {
-        "en": "Mespelbrunn Castle",
-        "de": "Wasserschloss Mespelbrunn"
+        "en": "Mespel\u00adbrunn Castle",
+        "de": "Wasser\u00adschloss Mespel\u00adbrunn"
       },
       "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Wasserschloss_Mespelbrunn%2C_6.jpg/1920px-Wasserschloss_Mespelbrunn%2C_6.jpg",
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Wasserschloss_Mespelbrunn,_6.jpg",
@@ -276,7 +276,7 @@
       "category": "flowers",
       "title": {
         "en": "Apple blossom",
-        "de": "Apfelblüte"
+        "de": "Apfel\u00adblüte"
       },
       "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Apple-tree_blossoms_2017_G3.jpg/1920px-Apple-tree_blossoms_2017_G3.jpg",
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Apple-tree_blossoms_2017_G3.jpg",
@@ -302,7 +302,7 @@
       "category": "flowers",
       "title": {
         "en": "Field bindweed",
-        "de": "Ackerwinde"
+        "de": "Acker\u00adwinde"
       },
       "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Field_Bindweed_in_Brodalen.jpg/1920px-Field_Bindweed_in_Brodalen.jpg",
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Field_Bindweed_in_Brodalen.jpg",
@@ -328,7 +328,7 @@
       "category": "flowers",
       "title": {
         "en": "Lotus flower",
-        "de": "Lotusblüte"
+        "de": "Lotus\u00adblüte"
       },
       "download": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Lotus_flower_%28978659%29.jpg",
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Lotus_flower_(978659).jpg",
@@ -341,7 +341,7 @@
       "category": "flowers",
       "title": {
         "en": "Sunflower",
-        "de": "Sonnenblume"
+        "de": "Sonnen\u00adblume"
       },
       "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Sunflower_head_2015_G1.jpg/1920px-Sunflower_head_2015_G1.jpg",
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Sunflower_head_2015_G1.jpg",
@@ -354,7 +354,7 @@
       "category": "art",
       "title": {
         "en": "Van Gogh – Wheat Field with Cypresses",
-        "de": "Van Gogh – Weizenfeld mit Zypressen"
+        "de": "Van Gogh – Weizen\u00adfeld mit Zypressen"
       },
       "download": "https://images.metmuseum.org/CRDImages/ep/original/DP-42549-001.jpg",
       "sourcePage": "https://www.metmuseum.org/art/collection/search/436535",
@@ -380,7 +380,7 @@
       "category": "art",
       "title": {
         "en": "Van Gogh – Irises",
-        "de": "Van Gogh – Schwertlilien"
+        "de": "Van Gogh – Schwert\u00adlilien"
       },
       "download": "https://images.metmuseum.org/CRDImages/ep/original/DP346474.jpg",
       "sourcePage": "https://www.metmuseum.org/art/collection/search/436528",
@@ -392,7 +392,7 @@
       "id": "harvesters",
       "category": "art",
       "title": {
-        "en": "Bruegel – The Harvesters",
+        "en": "Bruegel – The Har\u00advesters",
         "de": "Bruegel – Die Kornernte"
       },
       "download": "https://images.metmuseum.org/CRDImages/ep/original/DP119115.jpg",
@@ -419,7 +419,7 @@
       "category": "art",
       "title": {
         "en": "Cézanne – Still Life with Apples",
-        "de": "Cézanne – Stillleben mit Äpfeln"
+        "de": "Cézanne – Still\u00adleben mit Äpfeln"
       },
       "download": "https://images.metmuseum.org/CRDImages/ep/original/DT47.jpg",
       "sourcePage": "https://www.metmuseum.org/art/collection/search/435882",

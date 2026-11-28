@@ -94,10 +94,9 @@ export class PuzzleView {
 
   private createBoard(): Graphics {
     const { imageWidth: w, imageHeight: h } = this.state;
-    const r = this.pieceSize * 0.08;
     const frame = this.pieceSize * 0.06;
     const g = new Graphics();
-    g.roundRect(-frame, -frame, w + 2 * frame, h + 2 * frame, r + frame).fill({
+    g.rect(-frame, -frame, w + 2 * frame, h + 2 * frame).fill({
       color: 0x000000,
       alpha: 0.18,
     });

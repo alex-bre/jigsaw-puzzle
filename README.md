@@ -38,6 +38,7 @@ npm run images     # downloads new originals into .cache/ (not committed), write
 ```
 
 To add a picture: add an entry to `content/images.json`, run `npm run images`, commit the generated files.
+Mark break points in long title words with a soft hyphen (`Schmetter­ling`): picture cards are narrow on phones, and not every browser can hyphenate by itself.
 
 ## Android app
 

@@ -38,21 +38,13 @@ body {
   display: none !important;
 }
 
-/* ---- Game view. Portrait: top bar / board + tray / toolbar. Landscape: bars side by side. ---- */
+/* ---- Game view: one bar (menu, progress, tools) above the board + tray, to leave the board room. ---- */
 .game {
   height: 100%;
   display: grid;
-  grid-template-areas: 'top' 'stage' 'tools';
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  grid-template-columns: minmax(0, 1fr);
-}
-
-@media (min-aspect-ratio: 11/10) {
-  .game {
-    grid-template-areas: 'top tools' 'stage stage';
-    grid-template-rows: auto minmax(0, 1fr);
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
+  grid-template-areas: 'top tools' 'stage stage';
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
 .topbar {
@@ -86,18 +78,41 @@ body {
   gap: 10px;
   padding: 10px max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
   background: var(--surface);
-  border-top: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
   z-index: 1;
 }
 
-@media (min-aspect-ratio: 11/10) {
+/* Phones in portrait: the labels do not fit in the shared bar, so its buttons show icons only.
+   The labels stay for screen readers; the tool hints show as a tooltip on hover. */
+@media (max-width: 560px) {
+  .topbar {
+    /* No empty column to centre the progress against: every pixel counts here. */
+    grid-template-columns: auto 1fr;
+  }
+
   .toolbar {
-    border-top: none;
-    border-bottom: 2px solid var(--border);
+    /* The top bar's own padding already separates the two. */
+    padding-left: 0;
+  }
+
+  .toolbar .tool {
+    flex: none;
+    min-width: var(--touch);
+    min-height: var(--touch);
+  }
+
+  .topbar .btn > span,
+  .toolbar .tool > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
-/* On narrow phones keep labels but tighten the bars. */
+/* On narrow phones tighten the bar. */
 @media (max-width: 420px) {
   .topbar .btn {
     padding: 6px 12px;
@@ -106,10 +121,6 @@ body {
 
   .progress {
     font-size: var(--text-lg);
-  }
-
-  .toolbar .tool {
-    min-width: 0;
   }
 }
 
